@@ -130,10 +130,11 @@ button, a { font: inherit; }
 }
 .couple-title strong {
   font: inherit;
-  font-size: clamp(42px, 5vw, 58px);
+  font-size: clamp(46px, 5vw, 64px);
   font-weight: 400;
   line-height: .9;
 }
+.couple-title strong:first-of-type { margin-top: 12px; }
 .couple-title-and { font-size: clamp(24px, 2.4vw, 34px); }
 
 .invitation-card {
