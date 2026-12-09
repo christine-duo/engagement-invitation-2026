@@ -196,43 +196,6 @@ address {
 address strong { display: block; color: var(--wine); font-size: 17px; }
 .message { margin: 6px 0 0; max-width: 330px; color: #8a6a59; font-size: 9px; letter-spacing: 1.4px; line-height: 1.6; }
 
-.curtain {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 56%;
-  z-index: 20;
-  background:
-    linear-gradient(90deg, rgba(0,0,0,.28), transparent 18%, rgba(255,178,139,.08) 55%, rgba(0,0,0,.38)),
-    repeating-linear-gradient(90deg, #4f080f 0 44px, #7b0d18 70px, #350609 102px);
-  box-shadow: 0 0 42px rgba(0,0,0,.64);
-  transition: transform 1.7s cubic-bezier(.72,0,.18,1);
-}
-.curtain-left { left: 0; transform-origin: left; }
-.curtain-right { right: 0; transform-origin: right; }
-.revealed .curtain-left { transform: translateX(-92%) scaleX(.25); }
-.revealed .curtain-right { transform: translateX(92%) scaleX(.25); }
-
-.curtain-folds {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, transparent 0 28px, rgba(0,0,0,.26) 52px, transparent 78px);
-  mix-blend-mode: multiply;
-}
-.curtain-swag {
-  position: absolute;
-  width: 130%;
-  height: 22%;
-  top: -8%;
-  left: -15%;
-  border-radius: 0 0 50% 50%;
-  background:
-    radial-gradient(ellipse at 50% 100%, #8d101b 0 34%, transparent 35%) 0 100% / 33% 100%,
-    linear-gradient(180deg, #6a0912, #39070a);
-  filter: drop-shadow(0 14px 12px rgba(0,0,0,.35));
-}
-.curtain-right .curtain-swag { left: -15%; transform: scaleX(-1); }
-
 .intro {
   position: absolute;
   inset: 0;
@@ -501,7 +464,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   .crest { top: 48px; }
   .intro-kicker { margin-top: 92px; }
   .intro h2 { font-size: clamp(43px, 13vw, 62px); }
-  .curtain { width: 58%; }
 }
 
 @media (max-width: 760px) {
