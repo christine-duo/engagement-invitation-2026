@@ -626,7 +626,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   .invitation.revealed {
     height: auto;
     min-height: 100svh;
-    overflow: visible;
+    overflow: hidden;
   }
 
   .invitation.revealed .reveal {
