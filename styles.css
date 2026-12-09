@@ -54,7 +54,7 @@ button, a { font: inherit; }
   padding: 28px clamp(24px, 6vw, 80px);
   opacity: 0;
   transform: none;
-  transition: opacity 1.2s ease 1s;
+  transition: opacity 1.2s ease .2s;
 }
 
 .revealed .reveal { opacity: 1; }
@@ -239,7 +239,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   z-index: 30;
   display: grid;
   place-items: center;
-  background: #2a0508;
+  background: transparent;
   transition: opacity 1.2s ease .5s, visibility 0s linear 1.7s;
 }
 .intro::before {
@@ -263,8 +263,8 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   border: 0;
   border-radius: 0;
   overflow: hidden;
-  background: #1a0305;
-  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+  background: transparent;
+  box-shadow: none;
 }
 
 .intro-arch::after {
@@ -309,8 +309,9 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 }
 .revealed .full-glitter {
   opacity: 0;
-  transition: opacity .2s ease .3s;
+  transition: opacity 1.2s ease .5s;
 }
+.revealed .intro-arch::after { opacity: 0; }
 
 .glitter-bomb {
   position: absolute;
