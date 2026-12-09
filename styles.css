@@ -29,12 +29,21 @@ button, a { font: inherit; }
   overflow: hidden;
   isolation: isolate;
   background-color: var(--deep-wine);
+}
+
+.invitation::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: 0;
+  pointer-events: none;
   background-image:
     linear-gradient(rgba(23,3,4,.24), rgba(23,3,4,.38)),
     url("assets/shine-valvet.jpg");
   background-repeat: no-repeat, repeat;
   background-position: center, center;
   background-size: 100% 100%, 250px 400px;
+  filter: blur(2px);
 }
 
 .stage-glow {
