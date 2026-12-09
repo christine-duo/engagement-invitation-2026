@@ -541,7 +541,9 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 
   .invitation.revealed .couple-dancer {
     width: min(100%, 430px);
-    height: 100%;
+    top: 20px;
+    bottom: 20px;
+    height: auto;
   }
 
   .invitation.revealed .invitation-card {
