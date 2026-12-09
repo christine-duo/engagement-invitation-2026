@@ -15,9 +15,9 @@ if (fullGlitter) {
 }
 
 if (danceVideo) {
-  danceVideo.playbackRate = 0.6;
+  danceVideo.playbackRate = 0.9;
   danceVideo.addEventListener("loadedmetadata", () => {
-    danceVideo.playbackRate = 0.6;
+    danceVideo.playbackRate = 0.9;
   });
 }
 
