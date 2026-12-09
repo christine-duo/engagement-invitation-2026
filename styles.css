@@ -203,7 +203,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   display: grid;
   place-items: center;
   background: transparent;
-  transition: opacity 1.2s ease .5s, visibility 0s linear 1.7s;
+  transition: opacity 1.2s ease 2.5s, visibility 0s linear 3.7s;
 }
 .intro::before {
   display: none;
@@ -271,10 +271,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   transform: scaleY(2);
   transform-origin: center bottom;
 }
-.revealed .full-glitter {
-  opacity: 0;
-  transition: opacity 1.2s ease .5s;
-}
 .revealed .intro-arch::after { opacity: 0; }
 
 .glitter-bomb {
@@ -296,7 +292,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   width: 50.5%;
   z-index: 8;
   overflow: hidden;
-  transition: transform 2s cubic-bezier(.65,0,.16,1);
+  transition: transform 2.5s cubic-bezier(.65,0,.16,1);
   pointer-events: none;
 }
 .cover-left { left: 0; border-right: 1px solid rgba(255,232,180,.12); }
