@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261209-1522" />
+    <link rel="stylesheet" href="styles.css?v=20261209-1525" />
   </head>
   <body>
     <main class="invitation" id="invitation">
@@ -17,13 +17,13 @@
       <section class="reveal" aria-label="Ring ceremony invitation">
         <div class="backdrop-stars"></div>
 
-        <div class="couple-art" aria-hidden="true">
-          <video class="couple-dancer" src="assets/hd-dance.mp4" autoplay muted loop playsinline></video>
-          <div class="invitation-envelope" aria-hidden="true">
-            <span class="envelope-flap"></span>
-            <span class="envelope-seal">K&amp;G</span>
-          </div>
-          <div class="couple-title">
+        <div class="couple-art">
+          <video class="couple-dancer" src="assets/hd-dance.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+          <button class="invitation-envelope" id="invitationEnvelope" type="button" aria-label="Open invitation" aria-expanded="false" aria-controls="invitationCard">
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-seal" aria-hidden="true">K&amp;G</span>
+          </button>
+          <div class="couple-title" aria-hidden="true">
             <span>Engagement Ceremony</span>
             <span>Of</span>
             <strong>Karan Kumar</strong>
@@ -32,7 +32,7 @@
           </div>
         </div>
 
-        <div class="invitation-card">
+        <div class="invitation-card" id="invitationCard">
           <div class="flourish flourish-top" aria-hidden="true">❦</div>
           <p class="eyebrow">Together with our families</p>
           <h1><span>Karan Kumar</span><b>&amp;</b><span>Goore Chawla</span></h1>
@@ -72,6 +72,6 @@
         <div class="glitter-field" id="glitterField" aria-hidden="true"></div>
       </section>
     </main>
-    <script src="script.js"></script>
+    <script src="script.js?v=20261209-1525"></script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 const invitation = document.getElementById("invitation");
 const blowButton = document.getElementById("blowButton");
+const envelopeButton = document.getElementById("invitationEnvelope");
 const glitterField = document.getElementById("glitterField");
 const danceVideo = document.querySelector(".couple-dancer");
 document.querySelectorAll(".glitter-bomb").forEach((glitterBomb) => {
@@ -59,5 +60,11 @@ function revealInvitation() {
 }
 
 blowButton.addEventListener("click", revealInvitation);
+
+envelopeButton.addEventListener("click", () => {
+  if (!invitation.classList.contains("revealed") || invitation.classList.contains("envelope-open")) return;
+  invitation.classList.add("envelope-open");
+  envelopeButton.setAttribute("aria-expanded", "true");
+});
 
 invitation.addEventListener("dblclick", revealInvitation);
