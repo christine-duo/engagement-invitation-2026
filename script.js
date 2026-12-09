@@ -1,6 +1,8 @@
 const invitation = document.getElementById("invitation");
 const blowButton = document.getElementById("blowButton");
 const envelopeButton = document.getElementById("invitationEnvelope");
+const invitationCard = document.getElementById("invitationCard");
+const invitationCloseButton = document.getElementById("invitationClose");
 const glitterField = document.getElementById("glitterField");
 const danceVideo = document.querySelector(".couple-dancer");
 document.querySelectorAll(".glitter-bomb").forEach((glitterBomb) => {
@@ -65,6 +67,20 @@ envelopeButton.addEventListener("click", () => {
   if (!invitation.classList.contains("revealed") || invitation.classList.contains("envelope-open")) return;
   invitation.classList.add("envelope-open");
   envelopeButton.setAttribute("aria-expanded", "true");
+
+  const openCard = () => invitationCard.showModal();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    openCard();
+  } else {
+    window.setTimeout(openCard, 360);
+  }
 });
+
+invitationCard.addEventListener("close", () => {
+  invitation.classList.remove("envelope-open");
+  envelopeButton.setAttribute("aria-expanded", "false");
+});
+
+invitationCloseButton.addEventListener("click", () => invitationCard.close());
 
 invitation.addEventListener("dblclick", revealInvitation);
