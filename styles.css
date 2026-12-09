@@ -203,7 +203,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   display: grid;
   place-items: center;
   background: transparent;
-  transition: opacity 1.2s ease .5s, visibility 0s linear 1.7s;
+  transition: opacity 1.2s ease 2s, visibility 0s linear 3.2s;
 }
 .intro::before {
   display: none;
@@ -268,10 +268,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   opacity: 1;
   mix-blend-mode: screen;
   pointer-events: none;
-}
-.revealed .full-glitter {
-  opacity: 0;
-  transition: opacity 1.2s ease .5s;
 }
 .revealed .intro-arch::after { opacity: 0; }
 
