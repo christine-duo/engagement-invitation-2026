@@ -604,12 +604,12 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 
   .invitation.revealed .invitation-envelope {
     position: absolute;
-    bottom: clamp(44px, 8vh, 68px);
+    bottom: clamp(36px, 6.4vh, 54px);
     left: 50%;
     z-index: 1;
     display: block;
-    width: clamp(118px, 34vw, 138px);
-    height: 78px;
+    width: clamp(140px, 40vw, 160px);
+    height: 92px;
     overflow: hidden;
     transform: translateX(-50%);
     border: 1px solid rgba(215, 181, 109, .9);
