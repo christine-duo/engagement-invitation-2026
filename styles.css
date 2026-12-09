@@ -226,7 +226,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   border: 0;
   border-radius: 0;
   overflow: hidden;
-  background: transparent;
+  background: url("assets/glitter-frame.jpg") center / cover no-repeat;
   box-shadow: none;
 }
 
@@ -266,10 +266,8 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   object-fit: cover;
   object-position: center;
   opacity: 1;
-  mix-blend-mode: normal;
+  mix-blend-mode: screen;
   pointer-events: none;
-  transform: scaleY(2);
-  transform-origin: center bottom;
 }
 .revealed .full-glitter {
   opacity: 0;
@@ -306,8 +304,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   max-width: none;
   mix-blend-mode: screen;
   opacity: .82;
-  transform: scaleY(2);
-  transform-origin: center bottom;
 }
 .cover-left .glitter-bomb { left: 0; right: auto; }
 .cover-right .glitter-bomb { left: -100%; right: auto; }
