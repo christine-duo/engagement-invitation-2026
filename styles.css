@@ -246,7 +246,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   65%, 100% { transform: translateX(70%) rotate(8deg); }
 }
 
-.intro-arch > * { position: relative; z-index: 2; }
 .intro-arch .crest,
 .intro-arch .intro-kicker,
 .intro-arch h2,
