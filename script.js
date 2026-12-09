@@ -57,6 +57,8 @@ function revealInvitation() {
     if (window.matchMedia("(max-width: 760px)").matches) {
       document.documentElement.classList.add("invitation-open");
       document.body.classList.add("invitation-open");
+    } else {
+      invitationCard.show();
     }
   }, 780);
 }

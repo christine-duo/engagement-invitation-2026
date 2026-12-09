@@ -200,8 +200,8 @@ button, a { font: inherit; }
   padding: 48px 54px 38px;
   color: #341013;
   background:
-    linear-gradient(rgba(247,238,219,.96), rgba(247,238,219,.96)),
-    repeating-linear-gradient(45deg, transparent 0 8px, rgba(109,58,42,.03) 8px 9px);
+    linear-gradient(180deg, rgba(247,238,219,.18) 0%, rgba(247,238,219,.38) 24%, rgba(247,238,219,.9) 46%, rgba(247,238,219,.96) 100%),
+    url("assets/ivory-floral-paper.svg") center / cover no-repeat;
   border: 1px solid rgba(215,181,109,.9);
   outline: 1px solid rgba(215,181,109,.48);
   outline-offset: -12px;
@@ -215,7 +215,7 @@ dialog.invitation-card:not([open]) { display: none; }
   top: 14px;
   right: 14px;
   z-index: 1;
-  display: grid;
+  display: none;
   width: 32px;
   height: 32px;
   place-items: center;
@@ -588,7 +588,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
     min-height: 480px;
     margin-top: 90px;
     padding: 38px 32px 28px;
-    background: rgba(247,238,219,.94);
   }
   h1 { font-size: clamp(36px, 9vw, 48px); }
   .ceremony { margin: 18px 0 14px; }
@@ -665,7 +664,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
     min-height: 480px;
     margin: 0 auto;
     padding: 38px 32px 28px;
-    background: rgba(247,238,219,.97);
   }
 
   .invitation-card[open] {
@@ -682,6 +680,8 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
     overflow-y: auto;
     animation: card-pop .4s cubic-bezier(.2, .8, .2, 1) both;
   }
+
+  .invitation-close { display: grid; }
 
   .invitation-card::backdrop {
     background: rgba(18, 3, 5, .62);
