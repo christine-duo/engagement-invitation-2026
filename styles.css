@@ -54,7 +54,7 @@ button, a { font: inherit; }
   padding: 28px clamp(24px, 6vw, 80px);
   opacity: 0;
   transform: none;
-  transition: opacity 1.2s ease .2s;
+  transition: opacity .35s ease;
 }
 
 .revealed .reveal { opacity: 1; }
@@ -271,7 +271,22 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   transform: scaleY(2);
   transform-origin: center bottom;
 }
+.revealed .intro-arch {
+  background: transparent;
+}
 .revealed .intro-arch::after { opacity: 0; }
+.revealed .full-glitter {
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+.revealed .blow-button {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.revealed .cover-half .glitter-bomb {
+  mix-blend-mode: normal;
+  opacity: 1;
+}
 
 .glitter-bomb {
   position: absolute;
