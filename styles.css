@@ -599,7 +599,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
     width: min(100%, 430px);
     top: 20px;
     bottom: auto;
-    height: calc(100% - 220px);
+    height: calc(100% - 180px);
   }
 
   .invitation.revealed .invitation-envelope {
