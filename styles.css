@@ -197,7 +197,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 .message { margin: 6px 0 0; max-width: 330px; color: #8a6a59; font-size: 9px; letter-spacing: 1.4px; line-height: 1.6; }
 
 .intro {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 30;
   display: grid;
