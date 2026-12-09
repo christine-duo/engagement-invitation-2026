@@ -118,6 +118,10 @@ button, a { font: inherit; }
   cursor: pointer;
 }
 
+.envelope-hint {
+  display: none;
+}
+
 .invitation-envelope:focus-visible {
   outline: 2px solid var(--pale-gold);
   outline-offset: 4px;
@@ -649,6 +653,20 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
       linear-gradient(-32deg, transparent 49%, rgba(137, 95, 46, .65) 50%, transparent 51%) right bottom / 50% 100% no-repeat,
       linear-gradient(155deg, #fff3d4, #e8d2a4);
     box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+  }
+
+  .invitation.revealed .envelope-hint {
+    position: absolute;
+    bottom: clamp(14px, 2.4vh, 20px);
+    left: 50%;
+    z-index: 2;
+    display: block;
+    transform: translateX(-50%);
+    color: var(--pale-gold);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .8);
+    white-space: nowrap;
   }
 
   .invitation.revealed .invitation-card {
