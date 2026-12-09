@@ -133,13 +133,12 @@ button, a { font: inherit; }
 }
 .couple-title strong {
   font: inherit;
-  font-size: clamp(72px, 23.6vw, 92px);
+  font-size: clamp(46px, 5vw, 64px);
   font-weight: 400;
   line-height: .9;
   width: max-content;
   justify-self: center;
   white-space: nowrap;
-  transform: scaleX(.63);
 }
 .couple-title strong:first-of-type { margin-top: 12px; }
 .couple-title-and { font-size: clamp(24px, 2.4vw, 34px); }
