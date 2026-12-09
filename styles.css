@@ -268,6 +268,8 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   opacity: 1;
   mix-blend-mode: normal;
   pointer-events: none;
+  transform: scaleY(2);
+  transform-origin: center bottom;
 }
 .revealed .full-glitter {
   opacity: 0;
@@ -304,6 +306,8 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   max-width: none;
   mix-blend-mode: screen;
   opacity: .82;
+  transform: scaleY(2);
+  transform-origin: center bottom;
 }
 .cover-left .glitter-bomb { left: 0; right: auto; }
 .cover-right .glitter-bomb { left: -100%; right: auto; }
