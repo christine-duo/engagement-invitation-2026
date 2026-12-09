@@ -503,6 +503,57 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   .curtain { width: 58%; }
 }
 
+@media (max-width: 760px) {
+  html.invitation-open,
+  body.invitation-open {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .invitation.revealed {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .invitation.revealed .reveal {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 7vh 14px 44px;
+    opacity: 1;
+  }
+
+  .invitation.revealed .couple-art {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: min(62svh, 500px);
+    min-height: 300px;
+    opacity: 1;
+  }
+
+  .invitation.revealed .couple-dancer {
+    width: min(100%, 430px);
+    height: 100%;
+  }
+
+  .invitation.revealed .invitation-card {
+    flex: 0 0 auto;
+    width: min(430px, calc(100vw - 28px));
+    min-height: 480px;
+    margin: 0 auto;
+    padding: 38px 32px 28px;
+    background: rgba(247,238,219,.97);
+  }
+}
+
 @media (max-height: 650px) and (min-width: 761px) {
   .invitation-card { min-height: 470px; padding-top: 34px; padding-bottom: 28px; }
   .couple-art { height: 80vh; }

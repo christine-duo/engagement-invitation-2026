@@ -51,6 +51,10 @@ function revealInvitation() {
 
   window.setTimeout(() => {
     invitation.classList.add("revealed");
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      document.documentElement.classList.add("invitation-open");
+      document.body.classList.add("invitation-open");
+    }
   }, 780);
 }
 
