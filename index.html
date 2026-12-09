@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#170304" />
+    <title>Karan &amp; Goore — Ring Ceremony</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="invitation" id="invitation">
+      <div class="stage-glow"></div>
+
+      <section class="curtain curtain-left" aria-hidden="true">
+        <div class="curtain-folds"></div>
+        <div class="curtain-swag"></div>
+      </section>
+      <section class="curtain curtain-right" aria-hidden="true">
+        <div class="curtain-folds"></div>
+        <div class="curtain-swag"></div>
+      </section>
+
+      <section class="reveal" aria-label="Ring ceremony invitation">
+        <div class="backdrop-stars"></div>
+
+        <div class="couple-art" aria-hidden="true">
+          <video class="couple-dancer" src="assets/hd-dance.mp4" autoplay muted loop playsinline></video>
+        </div>
+
+        <div class="invitation-card">
+          <div class="flourish flourish-top" aria-hidden="true">❦</div>
+          <p class="eyebrow">Together with our families</p>
+          <h1><span>Karan Kumar</span><b>&amp;</b><span>Goore Chawla</span></h1>
+          <p class="ceremony">Request the pleasure of your company at our Ring Ceremony</p>
+          <div class="details">
+            <div><span>Sunday</span><strong>20</strong><span>December</span></div>
+            <i></i>
+            <div><strong>12:00 PM</strong><span>2026</span></div>
+          </div>
+          <address>
+            <strong>Sarwari Ballroom</strong>
+            4th Floor, Block-3, Nazimabad<br />Karachi
+          </address>
+          <p class="message">WE INVITE YOU TO ATTEND OUR RING CEREMONY.</p>
+        </div>
+      </section>
+
+      <section class="intro" id="intro">
+        <div class="intro-arch">
+          <video class="full-glitter" src="assets/glitter-bomb.mp4" poster="assets/glitter-frame.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <div class="cover-half cover-left" aria-hidden="true">
+            <video class="glitter-bomb" src="assets/glitter-bomb.mp4" poster="assets/glitter-frame.jpg" muted loop playsinline preload="auto"></video>
+          </div>
+          <div class="cover-half cover-right" aria-hidden="true">
+            <video class="glitter-bomb" src="assets/glitter-bomb.mp4" poster="assets/glitter-frame.jpg" muted loop playsinline preload="auto"></video>
+          </div>
+          <div class="crest">K <span>&amp;</span> G</div>
+          <p class="intro-kicker">A celebration of love</p>
+          <h2>Karan Kumar<br /><em>&amp;</em> Goore Chawla</h2>
+          <p class="intro-copy">WE INVITE YOU TO ATTEND OUR RING CEREMONY.</p>
+          <button class="blow-button" id="blowButton" type="button" aria-label="Open invitation">
+            <span class="save-date">Save The Date</span>
+            <span class="tap-open">Tap to Open</span>
+          </button>
+        </div>
+        <div class="glitter-pile" id="glitterPile" aria-hidden="true"></div>
+        <div class="glitter-field" id="glitterField" aria-hidden="true"></div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
