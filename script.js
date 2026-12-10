@@ -44,9 +44,9 @@ if (fullGlitter && !prefersReducedMotion.matches) {
 }
 
 if (danceVideo) {
-  danceVideo.playbackRate = 0.9;
+  danceVideo.playbackRate = 1;
   danceVideo.addEventListener("loadedmetadata", () => {
-    danceVideo.playbackRate = 0.9;
+    danceVideo.playbackRate = 1;
   });
 }
 
