@@ -48,14 +48,10 @@ button, a { font: inherit; }
 }
 
 .entry-gate-mark {
-  position: absolute;
-  top: clamp(40px, 12vh, 110px);
-  left: 50%;
   color: var(--gold);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(42px, 9vw, 64px);
   letter-spacing: .08em;
-  transform: translateX(-50%);
 }
 
 .entry-gate-mark i {
