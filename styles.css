@@ -49,15 +49,16 @@ button, a { font: inherit; }
 
 .entry-gate-mark {
   color: var(--gold);
-  font-family: "Great Vibes", cursive;
-  font-size: clamp(54px, 11vw, 76px);
-  letter-spacing: .02em;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(38px, 9vw, 54px);
+  font-weight: 600;
+  letter-spacing: .14em;
 }
 
 .entry-gate-mark i {
   color: var(--ruby);
-  font-family: "Great Vibes", cursive;
-  font-size: .72em;
+  font-family: inherit;
+  font-size: .82em;
   font-weight: 500;
 }
 
