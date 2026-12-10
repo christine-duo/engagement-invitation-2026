@@ -106,7 +106,7 @@ button, a { font: inherit; }
   border: 1px solid rgba(215,181,109,.28);
   border-radius: 220px 220px 12px 12px;
   background: #190306;
-  filter: sepia(.62) saturate(1.75) hue-rotate(340deg) contrast(1.14) brightness(.76);
+  filter: sepia(1) saturate(2.6) hue-rotate(320deg) contrast(1.15) brightness(.78);
   pointer-events: none;
 }
 
