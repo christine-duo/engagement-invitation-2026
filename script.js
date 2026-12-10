@@ -1,4 +1,5 @@
 const invitation = document.getElementById("invitation");
+const entryGate = document.getElementById("entryGate");
 const blowButton = document.getElementById("blowButton");
 const envelopeButton = document.getElementById("invitationEnvelope");
 const invitationCard = document.getElementById("invitationCard");
@@ -39,7 +40,27 @@ function playDanceVideo() {
   playVideo(danceVideo);
 }
 
-if (fullGlitter && !prefersReducedMotion.matches) {
+if (entryGate) {
+  entryGate.addEventListener("click", () => {
+    if (entryGate.disabled) return;
+
+    if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch((error) => {
+        console.info("Fullscreen is unavailable; continuing in the browser window.", error);
+      });
+    }
+
+    entryGate.disabled = true;
+    invitation.removeAttribute("inert");
+    invitation.removeAttribute("aria-hidden");
+    entryGate.classList.add("is-closing");
+
+    if (fullGlitter && !prefersReducedMotion.matches) {
+      playVideo(fullGlitter);
+    }
+    window.setTimeout(() => blowButton.focus(), prefersReducedMotion.matches ? 0 : 450);
+  });
+} else if (fullGlitter && !prefersReducedMotion.matches) {
   playVideo(fullGlitter);
 }
 

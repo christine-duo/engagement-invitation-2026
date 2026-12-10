@@ -21,6 +21,63 @@ html, body {
 
 button, a { font: inherit; }
 
+.entry-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  border: 0;
+  color: var(--pale-gold);
+  background: radial-gradient(circle at 50% 46%, rgba(86, 5, 15, .42), #050304 58%, #000);
+  cursor: pointer;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .45s ease, visibility 0s linear .45s;
+}
+
+.entry-gate:focus-visible {
+  outline: 2px solid var(--pale-gold);
+  outline-offset: -8px;
+}
+
+.entry-gate-mark {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(42px, 9vw, 64px);
+  letter-spacing: .08em;
+}
+
+.entry-gate-mark i {
+  color: var(--ruby);
+  font-family: "Great Vibes", cursive;
+  font-size: .72em;
+  font-weight: 500;
+}
+
+.entry-gate-prompt {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(25px, 5vw, 34px);
+}
+
+.entry-gate-note {
+  color: rgba(241, 223, 172, .62);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.entry-gate.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 .invitation {
   position: relative;
   width: 100vw;
@@ -851,5 +908,9 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+
+  .entry-gate {
+    transition: none !important;
   }
 }
