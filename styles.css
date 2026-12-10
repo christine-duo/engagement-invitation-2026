@@ -285,7 +285,7 @@ dialog.invitation-card:not([open]) { display: none; }
 .falling-flower,
 .falling-glitter {
   position: absolute;
-  top: -10%;
+  top: 0;
   left: var(--left);
   opacity: 0;
 }
@@ -479,7 +479,10 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 .revealed .intro-arch {
   background: transparent;
 }
-.revealed .intro-arch::after { opacity: 0; }
+.revealed .intro-arch::after {
+  opacity: 0;
+  animation-play-state: paused;
+}
 .revealed .full-glitter {
   opacity: 0;
   transition: opacity .12s ease;
@@ -644,7 +647,7 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   height: var(--size);
   border-radius: 50%;
   background: var(--color);
-  box-shadow: 0 0 5px var(--color);
+  box-shadow: 0 0 3px var(--color);
   animation: particle-blow var(--duration) cubic-bezier(.12,.55,.22,1) forwards;
 }
 @keyframes particle-blow {
@@ -814,17 +817,17 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 }
 
 @keyframes card-flower-fall {
-  0% { top: -10%; opacity: 0; transform: translateX(0) rotate(0) scale(.8); }
+  0% { opacity: 0; transform: translate3d(0, -18px, 0) rotate(0) scale(.8); }
   14% { opacity: .82; }
   84% { opacity: .68; }
-  100% { top: 108%; opacity: 0; transform: translateX(var(--drift)) rotate(340deg) scale(1.05); }
+  100% { opacity: 0; transform: translate3d(var(--drift), var(--fall-distance, 100vh), 0) rotate(340deg) scale(1.05); }
 }
 
 @keyframes card-glitter-fall {
-  0% { top: -5%; opacity: 0; transform: translateX(0) rotate(0) scale(.5); }
+  0% { opacity: 0; transform: translate3d(0, -10px, 0) rotate(0) scale(.5); }
   18% { opacity: 1; }
   78% { opacity: .85; }
-  100% { top: 108%; opacity: 0; transform: translateX(var(--drift)) rotate(180deg) scale(.7); }
+  100% { opacity: 0; transform: translate3d(var(--drift), var(--fall-distance, 100vh), 0) rotate(180deg) scale(.7); }
 }
 
 @keyframes envelope-hint-prompt {

@@ -6,13 +6,41 @@ const invitationCloseButton = document.getElementById("invitationClose");
 const glitterField = document.getElementById("glitterField");
 const cardEffects = document.getElementById("cardEffects");
 const danceVideo = document.querySelector(".couple-dancer");
-document.querySelectorAll(".glitter-bomb").forEach((glitterBomb) => {
-  glitterBomb.play().catch(() => {});
-});
-
+const glitterBombs = Array.from(document.querySelectorAll(".glitter-bomb"));
 const fullGlitter = document.querySelector(".full-glitter");
-if (fullGlitter) {
-  fullGlitter.play().catch(() => {});
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const unsupportedVideoSources = new Set();
+
+function playVideo(video) {
+  const source = video.currentSrc || video.src;
+  if (unsupportedVideoSources.has(source)) return;
+
+  const playRequest = video.play();
+  if (playRequest) {
+    playRequest.catch((error) => {
+      if (error.name === "AbortError") return;
+      if (error.name === "NotSupportedError" && video.poster) {
+        unsupportedVideoSources.add(source);
+        console.warn("Invitation video format is unsupported; showing its poster instead.", error);
+        return;
+      }
+      console.error("Unable to play invitation video.", error);
+    });
+  }
+}
+
+function playDanceVideo() {
+  if (!danceVideo) return;
+  if (danceVideo.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+    danceVideo.addEventListener("loadeddata", () => {
+      if (danceVideo.paused) playVideo(danceVideo);
+    }, { once: true });
+  }
+  playVideo(danceVideo);
+}
+
+if (fullGlitter && !prefersReducedMotion.matches) {
+  playVideo(fullGlitter);
 }
 
 if (danceVideo) {
@@ -53,6 +81,21 @@ if (cardEffects) {
   }
 }
 
+function updateCardEffectDistance() {
+  if (cardEffects) {
+    cardEffects.style.setProperty("--fall-distance", `${cardEffects.clientHeight + 40}px`);
+  }
+}
+
+function showInvitationCard(modal) {
+  if (modal) {
+    invitationCard.showModal();
+  } else {
+    invitationCard.show();
+  }
+  updateCardEffectDistance();
+}
+
 let revealed = false;
 
 function createGlitter(count = 70) {
@@ -82,15 +125,25 @@ function revealInvitation() {
   revealed = true;
 
   invitation.classList.add("blowing");
-  createGlitter(window.innerWidth < 700 ? 90 : 150);
+  if (!prefersReducedMotion.matches) {
+    glitterBombs.forEach(playVideo);
+    createGlitter(window.innerWidth <= 760 ? 55 : 100);
+  }
 
   window.setTimeout(() => {
     invitation.classList.add("revealed");
+    if (danceVideo) {
+      window.setTimeout(playDanceVideo, prefersReducedMotion.matches ? 0 : 350);
+    }
+    if (fullGlitter) {
+      window.setTimeout(() => fullGlitter.pause(), 160);
+    }
+    window.setTimeout(() => glitterBombs.forEach((video) => video.pause()), prefersReducedMotion.matches ? 50 : 2600);
     if (window.matchMedia("(max-width: 760px)").matches) {
       document.documentElement.classList.add("invitation-open");
       document.body.classList.add("invitation-open");
     } else {
-      invitationCard.show();
+      showInvitationCard(false);
     }
   }, 780);
 }
@@ -102,8 +155,8 @@ envelopeButton.addEventListener("click", () => {
   invitation.classList.add("envelope-open");
   envelopeButton.setAttribute("aria-expanded", "true");
 
-  const openCard = () => invitationCard.showModal();
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const openCard = () => showInvitationCard(true);
+  if (prefersReducedMotion.matches) {
     openCard();
   } else {
     window.setTimeout(openCard, 360);
@@ -113,6 +166,12 @@ envelopeButton.addEventListener("click", () => {
 invitationCard.addEventListener("close", () => {
   invitation.classList.remove("envelope-open");
   envelopeButton.setAttribute("aria-expanded", "false");
+});
+
+window.addEventListener("resize", () => {
+  if (invitationCard.open) {
+    updateCardEffectDistance();
+  }
 });
 
 invitationCloseButton.addEventListener("click", () => invitationCard.close());
