@@ -49,10 +49,10 @@ button, a { font: inherit; }
 
 .entry-gate-mark {
   color: var(--gold);
-  font-family: "Montserrat", Arial, sans-serif;
+  font-family: "Cinzel", "Times New Roman", serif;
   font-size: clamp(38px, 9vw, 54px);
   font-weight: 600;
-  letter-spacing: .14em;
+  letter-spacing: .12em;
 }
 
 .entry-gate-mark i {
