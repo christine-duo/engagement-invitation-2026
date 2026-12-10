@@ -49,9 +49,9 @@ button, a { font: inherit; }
 
 .entry-gate-mark {
   color: var(--gold);
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(42px, 9vw, 64px);
-  letter-spacing: .08em;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(54px, 11vw, 76px);
+  letter-spacing: .02em;
 }
 
 .entry-gate-mark i {
