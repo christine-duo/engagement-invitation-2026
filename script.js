@@ -4,6 +4,7 @@ const envelopeButton = document.getElementById("invitationEnvelope");
 const invitationCard = document.getElementById("invitationCard");
 const invitationCloseButton = document.getElementById("invitationClose");
 const glitterField = document.getElementById("glitterField");
+const cardEffects = document.getElementById("cardEffects");
 const danceVideo = document.querySelector(".couple-dancer");
 document.querySelectorAll(".glitter-bomb").forEach((glitterBomb) => {
   glitterBomb.play().catch(() => {});
@@ -19,6 +20,37 @@ if (danceVideo) {
   danceVideo.addEventListener("loadedmetadata", () => {
     danceVideo.playbackRate = 0.9;
   });
+}
+
+if (cardEffects) {
+  const flowerGlyphs = ["✿", "❀", "✿", "❁"];
+  const flowerColors = ["#d5a74e", "#c9786f", "#e8cf8e", "#bb8351"];
+
+  for (let i = 0; i < 7; i += 1) {
+    const flower = document.createElement("span");
+    const duration = 5 + Math.random() * 2.5;
+    flower.className = "falling-flower";
+    flower.textContent = flowerGlyphs[i % flowerGlyphs.length];
+    flower.style.setProperty("--left", `${6 + Math.random() * 88}%`);
+    flower.style.setProperty("--size", `${11 + Math.random() * 7}px`);
+    flower.style.setProperty("--color", flowerColors[i % flowerColors.length]);
+    flower.style.setProperty("--drift", `${Math.round(Math.random() * 52 - 26)}px`);
+    flower.style.setProperty("--duration", `${duration.toFixed(2)}s`);
+    flower.style.setProperty("--delay", `${(-Math.random() * duration).toFixed(2)}s`);
+    cardEffects.appendChild(flower);
+  }
+
+  for (let i = 0; i < 20; i += 1) {
+    const glitter = document.createElement("span");
+    const duration = 2.8 + Math.random() * 2.2;
+    glitter.className = "falling-glitter";
+    glitter.style.setProperty("--left", `${4 + Math.random() * 92}%`);
+    glitter.style.setProperty("--size", `${4 + Math.random() * 6}px`);
+    glitter.style.setProperty("--drift", `${Math.round(Math.random() * 42 - 21)}px`);
+    glitter.style.setProperty("--duration", `${duration.toFixed(2)}s`);
+    glitter.style.setProperty("--delay", `${(-Math.random() * duration).toFixed(2)}s`);
+    cardEffects.appendChild(glitter);
+  }
 }
 
 let revealed = false;
