@@ -34,7 +34,7 @@ button, a { font: inherit; }
   padding: 24px;
   border: 0;
   color: var(--pale-gold);
-  background: radial-gradient(circle at 50% 46%, rgba(86, 5, 15, .42), #050304 58%, #000);
+  background: #000;
   cursor: pointer;
   text-align: center;
   opacity: 1;
@@ -48,10 +48,14 @@ button, a { font: inherit; }
 }
 
 .entry-gate-mark {
+  position: absolute;
+  top: clamp(40px, 12vh, 110px);
+  left: 50%;
   color: var(--gold);
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(42px, 9vw, 64px);
   letter-spacing: .08em;
+  transform: translateX(-50%);
 }
 
 .entry-gate-mark i {
