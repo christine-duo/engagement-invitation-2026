@@ -195,18 +195,16 @@ button, a { font: inherit; }
 
 .invitation-card {
   position: relative;
-  min-height: 530px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 48px 54px 38px;
+  width: min(430px, calc(66.6667svh - 37.333px), calc(100vw - 48px));
+  max-width: 100%;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  display: block;
+  padding: 0;
   color: #341013;
-  background: #f3eadc;
-  border: 1px solid rgba(215,181,109,.9);
-  outline: 1px solid rgba(215,181,109,.48);
-  outline-offset: -12px;
+  background: transparent;
+  border: 0;
+  outline: 0;
   box-shadow: 0 28px 70px rgba(5,0,0,.48);
 }
 
@@ -241,19 +239,16 @@ dialog.invitation-card:not([open]) { display: none; }
 }
 
 .invitation-card-art {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+  position: relative;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: fill;
+  height: auto;
+  object-fit: contain;
   object-position: center;
   pointer-events: none;
 }
 
-.invitation-card > :not(.invitation-card-art) {
-  visibility: hidden;
-}
+.invitation-card > :not(.invitation-card-art):not(.invitation-close) { display: none; }
 
 .invitation-card::before,
 .invitation-card::after {
@@ -612,9 +607,9 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
   }
   .invitation-card {
     width: min(430px, calc(100vw - 28px));
-    min-height: 480px;
-    margin-top: 90px;
-    padding: 38px 32px 28px;
+    min-height: 0;
+    margin-top: 0;
+    padding: 0;
   }
   h1 { font-size: clamp(36px, 9vw, 48px); }
   .ceremony { margin: 18px 0 14px; }
@@ -701,10 +696,10 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 
   .invitation.revealed .invitation-card {
     flex: 0 0 auto;
-    width: min(430px, calc(100vw - 28px));
-    min-height: 480px;
+    width: min(430px, calc(66.6667svh - 21.333px), calc(100vw - 32px));
+    min-height: 0;
     margin: 0 auto;
-    padding: 38px 32px 28px;
+    padding: 0;
   }
 
   .invitation.revealed.envelope-open .envelope-flap {
@@ -722,12 +717,12 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
     left: 50%;
     right: auto;
     bottom: auto;
-    width: min(430px, calc(100vw - 32px));
-    min-height: min(480px, calc(100svh - 32px));
+    width: min(430px, calc(66.6667svh - 21.333px), calc(100vw - 32px));
+    min-height: 0;
     max-height: calc(100svh - 32px);
     height: auto;
     margin: 0;
-    overflow-y: auto;
+    overflow: hidden;
     transform: translate(-50%, -50%);
     animation: card-pop .4s cubic-bezier(.2, .8, .2, 1) both;
   }
@@ -745,7 +740,6 @@ address strong { display: block; color: var(--wine); font-size: 17px; }
 }
 
 @media (max-height: 650px) and (min-width: 761px) {
-  .invitation-card { min-height: 470px; padding-top: 34px; padding-bottom: 28px; }
   .couple-art { height: 80vh; }
   .flourish { margin-bottom: 6px; }
   h1 { font-size: 48px; }
